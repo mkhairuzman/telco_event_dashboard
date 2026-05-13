@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"XLSMART"', '"XL SMART"', "Inter", "Poppins", "sans-serif"],
+        sans: ['"OperatorXSans"', "Inter", "Poppins", "sans-serif"],
       },
       colors: {
         brand: {

@@ -34,7 +34,7 @@ npm run build
 - Custom calendar popover with shortcuts + time selector
 - Refresh Data button with simulated reload + toast
 - Click any card / row to open a detail modal (backdrop blur, Esc/click-outside to close)
-- XLSMART Sans font loaded locally from `public/fonts/`
+- OperatorXSans font loaded locally from `public/fonts/`
 - Responsive: desktop, laptop, tablet, mobile
 
 ## Notes
