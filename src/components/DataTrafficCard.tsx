@@ -218,9 +218,16 @@ function InsightCard({
   const ringCls =
     tone === "green" ? "bg-emerald-100 text-emerald-700" : "bg-orange-100 text-orange-600";
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={onClick}
+      onKeyDown={(e) => {
+        if (onClick && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onClick();
+        }
+      }}
       className={`rounded-xl border px-3 py-2.5 flex items-center gap-2.5 text-left cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-brand-magenta/30 ${cls}`}
     >
       <span
@@ -232,7 +239,7 @@ function InsightCard({
         <div className="text-sm font-extrabold leading-none">{value}</div>
         <div className="text-[11px] text-slate-500 mt-1 leading-tight">{label}</div>
       </div>
-    </button>
+    </div>
   );
 }
 

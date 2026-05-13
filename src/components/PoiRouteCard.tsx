@@ -60,28 +60,35 @@ function CategoryBlock({
 }) {
   const Icon = iconMap[c.icon] ?? Compass;
   const { openDetail } = useDashboard();
+  const open = () =>
+    openDetail({
+      type: distance ? "route" : "poi",
+      title: `${c.title} Detail`,
+      badge: `+${c.vsd7}%`,
+      trend: "positive",
+      rows: [
+        { label: "Category", value: c.title },
+        ...(distance ? [{ label: "Distance", value: distance }] : []),
+        { label: "Total Traffic", value: c.value },
+        { label: "vs D-7", value: `+${c.vsd7}%` },
+        { label: "vs ND", value: `${c.vsnd}%` },
+        { label: "Top Location", value: c.rows[0]?.name ?? "-" },
+      ],
+      insight: distance
+        ? "Route shows strong holiday travel volume."
+        : "This POI category shows strong holiday traffic movement.",
+    });
   return (
-    <button
-      type="button"
-      onClick={() =>
-        openDetail({
-          type: distance ? "route" : "poi",
-          title: `${c.title} Detail`,
-          badge: `+${c.vsd7}%`,
-          trend: "positive",
-          rows: [
-            { label: "Category", value: c.title },
-            ...(distance ? [{ label: "Distance", value: distance }] : []),
-            { label: "Total Traffic", value: c.value },
-            { label: "vs D-7", value: `+${c.vsd7}%` },
-            { label: "vs ND", value: `${c.vsnd}%` },
-            { label: "Top Location", value: c.rows[0]?.name ?? "-" },
-          ],
-          insight: distance
-            ? "Route shows strong holiday travel volume."
-            : "This POI category shows strong holiday traffic movement.",
-        })
-      }
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={open}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      }}
       className="text-left rounded-xl border border-slate-100 p-2 bg-white cursor-pointer hover:shadow-md hover:-translate-y-0.5 hover:border-brand-magenta/40 transition-all focus:outline-none focus:ring-2 focus:ring-brand-magenta/30"
     >
       <div className="flex items-center gap-1.5">
@@ -126,6 +133,6 @@ function CategoryBlock({
           </li>
         ))}
       </ul>
-    </button>
+    </div>
   );
 }

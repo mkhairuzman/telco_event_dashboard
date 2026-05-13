@@ -263,9 +263,16 @@ function SummaryItem({
   onClick?: () => void;
 }) {
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={onClick}
+      onKeyDown={(e) => {
+        if (onClick && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onClick();
+        }
+      }}
       className={`flex items-center gap-2.5 rounded-2xl bg-slate-50 px-2.5 py-2.5 text-left cursor-pointer hover:bg-slate-100 hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-brand-magenta/30 ${className}`}
     >
       <div className="w-8 h-8 rounded-full bg-brand-pink flex items-center justify-center shrink-0">
@@ -287,6 +294,6 @@ function SummaryItem({
           </div>
         )}
       </div>
-    </button>
+    </div>
   );
 }
